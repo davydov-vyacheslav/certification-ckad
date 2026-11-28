@@ -1,0 +1,7 @@
+.claude/
+private/
+CKAD-exercises/
+.DS_Store
+.idea
+*.swp
+CLAUDE.md
