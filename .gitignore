@@ -1,7 +1,7 @@
 .claude/
 private/
+CLAUDE.local.md
 CKAD-exercises/
 .DS_Store
 .idea
 *.swp
-CLAUDE.md

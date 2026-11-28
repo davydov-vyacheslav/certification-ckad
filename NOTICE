@@ -1,0 +1,11 @@
+Third-party material in this repository
+
+- week4/assets/day-17/calico-v3.28.0.yaml
+  A copy of the upstream Calico v3.28.0 manifest.
+  Project: https://github.com/projectcalico/calico
+  License: Apache License 2.0 (the license of that project, not the licenses in LICENSE).
+
+The course links to, but does not copy, the Kubernetes documentation (CC BY 4.0) and other
+official pages. "Kubernetes", "CKAD" and "Certified Kubernetes Application Developer" are
+trademarks of their owners (The Linux Foundation / CNCF). This course is independent and is
+neither endorsed by nor affiliated with them.

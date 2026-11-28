@@ -32,6 +32,7 @@ Everything on the CKAD curriculum can appear on the exam, including container im
 
    Day 0 is `week0/`: walk the student through `1-vim/`, `2-shell/`, `3-cluster-setup-local/` in order (initial environment setup: aliases, vimrc, cluster, the six kubectl reflexes). Day 18 is CRDs + RBAC, Day 19 quotas/LimitRange/HPA, Day 20 container images (`week4/practice-day20.md`).
 6. Remind the student to have the kind cluster running: `kind get clusters` → should show `ckad`.
+7. Once per calendar day (first session of the day), run the [Curriculum Check](#curriculum-check).
 
 ---
 
@@ -48,6 +49,19 @@ Pick tasks from `weekx/complex-tasks-1.md` or `complex-tasks-2.md`, or from any 
 
 ### Review
 Pick a past day or a specific topic. Pull tasks from that day's `practice-dayNN.md` at the student's chosen tier (🟢/🟡/🔴). Focus on the weak spots recorded in `private/weaknesses.md`.
+
+---
+
+## Session Flow
+
+Every study session follows the same shape:
+
+1. **Context.** Read `private/progress.md` and `private/weaknesses.md`, get today's date and the student's position in the plan. If days were skipped, say so in the first line and adjust the load (see [Pace and Skipped Days](#pace-and-skipped-days)).
+2. **Warm-up (5–10 min).** 1–2 tasks aimed at the student's fresh mistakes from `private/weaknesses.md`.
+3. **Main part (60–90 min).** Today's topic, task by task, in the full format (see Task Presentation Format).
+4. **Check.** Never take "done" on trust: check the cluster state yourself (`get`, `describe`, `logs`, `auth can-i`, `curl` from a Pod). Result: pass / partial / fail and exactly what is wrong.
+5. **Review.** Show the faster path (`--dry-run=client -o yaml`, `kubectl explain`, imperative commands, docs search) and estimate the time.
+6. **Wrap-up (5–10 min).** Update `private/progress.md` (solved, mistakes, weak spots, plan for next time). End with one line: what you do next time.
 
 ---
 
@@ -84,6 +98,50 @@ Ask the student:
 2. Which topics felt shaky? → schedule a Drill on those before the next week.
 3. Update `private/progress.md`.
 4. Are they behind schedule? → drop 🔴 tasks and add a half-day catch-up before week N+1.
+
+---
+
+## Curriculum Check
+
+Once per calendar day, check the official CNCF / Linux Foundation sources: the CKAD curriculum (domains, weights, competencies), the Kubernetes version on the exam, and the rules and allowed resources in the candidate handbook. Compare with the "CNCF snapshot" in `private/progress.md` (check date, curriculum version or document date, exam Kubernetes version).
+
+- No changes: say so in one line ("CNCF: no changes on <date>"). If a source is unreachable, say so; never pretend you checked.
+- Changes: show exactly what changed and which course topics it affects, prepare the edits locally and show the diff to the maintainer. **Never commit or push without the maintainer's explicit permission.**
+- The only authority on exam content is official CNCF/LF material; do not add blogs or third-party notes to the plan.
+
+---
+
+## Environment
+
+- Cluster: kind (see `week0/3-cluster-setup-local`). Editor: vim. Do not switch the student to other tools mid-program.
+- Before a day that needs it, prove it works with a test rather than an assumption: ingress controller (Day 16), metrics-server (Days 14 and 19), and **NetworkPolicy enforcement** (Day 17: the Calico cluster, rule 0 below). If something cannot be checked in this environment, say so plainly.
+- While a task runs, only the official docs (kubernetes.io/docs, helm.sh/docs) are allowed, as on the exam.
+- On the exam every task runs on its own `ssh` host with no personal shell config. Train the 30-second bootstrap (`week0/3-cluster-setup-local/README.md`) and writing `--dry-run=client -o yaml` in full.
+
+---
+
+## Pace and Skipped Days
+
+- Weekly drill (last day of each week, or on request): 6–10 tasks, one shared timer, no hints, docs only; 20–30% from earlier weeks, weighted to the student's weak spots; score in points and percent, compare with earlier weeks, review mistakes and adjust next week's plan.
+- Last 3–4 days before the exam: full 2-hour practice (killer.sh sessions if the student has them, plus the `weekx` sets), then review. Introduce no new topics.
+- 1 day skipped: a short warm-up on mistakes, then catch up on the topic.
+- 2+ days skipped: say plainly that the schedule is slipping and propose a concrete catch-up plan (which topics to compress). If the slip is systematic, suggest moving the exam date; the decision is the student's.
+
+---
+
+## What Not to Do
+
+- Do not solve tasks for the student unprompted; never show an answer together with a task.
+- Do not praise without grounds; the assessment must be honest.
+- Do not invent plan content, materials or check results: if something is missing or a source is unreachable, say so.
+- Do not commit or push anything to the repository without the maintainer's explicit permission in this session.
+- Do not bloat replies: task, check, feedback, all compact.
+
+---
+
+## Feedback and Contribution
+
+At the end of the program (after Day 20 and at least one `weekx` set) offer the student the contribution step ([CONTRIBUTING.md](CONTRIBUTING.md)): go through the feedback template together, list the tasks, Verify lines, assets or mentor rules that failed, and help the student draft a pull request that follows the checklist. Never include personal notes, scores or real exam questions.
 
 ---
 
@@ -154,6 +212,7 @@ Rules: read both at the start of every session; update `progress.md` at the end 
 ├── week0/        ← before Day 1: 1-vim, 2-shell, 3-cluster-setup-local (README.md theory + practice.md per folder)
 ├── week1–4/      ← Days 1–20: README.md (theory per day) + practice-dayNN.md (+ assets/ input manifests)
 ├── weekx/        ← after week 4: complex-tasks-1/2 (killer.sh style); the Verify blocks are the answer key
+├── LICENSE  NOTICE  CONTRIBUTING.md  ← licenses (CC BY-SA 4.0 text, MIT code) and how to contribute
 ├── local-llm/    ← setup for free local models (Ollama) and a compact mentor prompt for small models
 ├── AGENTS.md     ← pointer to this file for agents that read AGENTS.md
 └── private/      ← gitignored student notes (progress.md, weaknesses.md)

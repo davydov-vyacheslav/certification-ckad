@@ -19,7 +19,8 @@ A structured, task-based study program for the **Certified Kubernetes Applicatio
 ├── week0/        ← before Day 1: 1-vim, 2-shell, 3-cluster-setup-local (README.md theory + practice.md per folder)
 ├── week1–4/      ← Days 1–20: README.md (theory per day) + practice-dayNN.md (+ assets/ input manifests)
 ├── weekx/        ← after Day 20: complex-tasks-1/2, 18 killer.sh-style multi-step tasks per set (the Verify blocks are the answer key)
-└── local-llm/    ← run the course with a free local model (Ollama): setup guide + compact mentor prompt
+├── local-llm/    ← run the course with a free local model (Ollama): setup guide + compact mentor prompt
+└── LICENSE  NOTICE  CONTRIBUTING.md  ← CC BY-SA 4.0 (text) + MIT (code); how to contribute
 ```
 
 Personal notes (progress, mistakes) are kept by the mentor in a gitignored `private/` folder, never in the repository.
@@ -89,3 +90,10 @@ Tasks marked `K<n>` are extra tasks mixed into the day's tiers by colour.
 | 3 | Days 11–15 🟢🟡 complete; can debug a crashlooping pod cold |
 | 4 | Days 16–20 🟢🟡 complete |
 | after 4 | Both [weekx](weekx/README.md) sets each ≥ 66% inside the time budget |
+
+---
+
+## License and Contributing
+
+Free to use: the text is [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt), scripts and manifests are MIT (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). Contributions are welcome after you have taken the program with the mentor: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
